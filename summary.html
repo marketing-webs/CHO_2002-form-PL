@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./assets/styles/styles.css">
+    <link rel="stylesheet" href="./assets/styles/summary.css">
+    <script defer src="./config.js"></script>
+    <script defer src="./assets/js/utils.js"></script>
+    <script defer src="./assets/js/dates.js"></script>
+    <script defer src="./assets/js/summary.js"></script>
+    <script src="./assets/js/cookies.js"></script>
+    <meta name="description" content="Dziękujemy za zamówienie." />
+    <title>Dziękujemy za zamówienie</title>
+</head>
+
+<body>
+    <div class="orderForm orderForm--thankYou">
+        <main class="thankYou">
+            <div class="thankYou__inner">
+                <header class="thankYou__header">
+                    <img class="thankYou__successIcon" src="./assets/media/icons/thankyou-check.svg" alt="" width="32" height="32">
+                    <div class="thankYou__intro">
+                        <h1 class="thankYou__title">Dziękujemy!</h1>
+                        <p class="thankYou__lead">Twoje zamówienie zostało przyjęte i przekazane do dalszej obsługi.</p>
+                    </div>
+                </header>
+
+                <div class="thankYou__sections">
+                    <section class="thankYou__panel thankYou__timelinePanel" aria-labelledby="thankYouStatusTitle">
+                        <h2 class="thankYou__sectionTitle" id="thankYouStatusTitle">Status zamówienia</h2>
+                        <div class="thankYou__timeline">
+                            <div class="thankYou__timelineStep thankYou__timelineStep--done">
+                                <span class="thankYou__timelineDot" aria-hidden="true"></span>
+                                <span class="thankYou__timelineLabel">Zamówienie przyjęte</span>
+                            </div>
+                            <span class="thankYou__timelineLine" aria-hidden="true"></span>
+                            <div class="thankYou__timelineStep">
+                                <span class="thankYou__timelineDot" aria-hidden="true"></span>
+                                <span class="thankYou__timelineLabel">Realizacja zamówienia</span>
+                            </div>
+                            <span class="thankYou__timelineLine" aria-hidden="true"></span>
+                            <div class="thankYou__timelineStep">
+                                <span class="thankYou__timelineDot" aria-hidden="true"></span>
+                                <span class="thankYou__timelineLabel">Zamówienie wysłane</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="thankYou__panel thankYou__orderIdPanel" aria-labelledby="thankYouIdTitle">
+                        <h2 class="thankYou__sectionTitle" id="thankYouIdTitle">ID zamówienia</h2>
+                        <div class="thankYou__orderId">
+                            <p class="thankYou__orderIdValue" data-summary-order-id>#—</p>
+                        </div>
+                    </section>
+
+                    <section class="thankYou__panel thankYou__order" aria-labelledby="thankYouOrderTitle">
+                        <h2 class="thankYou__sectionTitle" id="thankYouOrderTitle">Twoje zamówienie</h2>
+                        <div class="thankYou__orderMain">
+                            <div class="thankYou__items" data-summary-items></div>
+                            <span class="thankYou__divider" aria-hidden="true"></span>
+                            <div class="thankYou__totals">
+                                <div class="thankYou__totalRow">
+                                    <p class="thankYou__totalLabel">
+                                        <span>Cena</span>
+                                        <span class="thankYou__totalVat">w tym VAT</span>
+                                    </p>
+                                    <div class="thankYou__priceValue">
+                                        <span class="thankYou__oldPrice" data-summary-old-price>XXX zł</span>
+                                        <p class="thankYou__totalPrice" data-summary-total>XXX zł</p>
+                                    </div>
+                                </div>
+                                <div class="thankYou__savings">
+                                    <img src="./assets/media/icons/check-safe-icon.svg" alt="" width="20" height="20">
+                                    <p>Oszczędzasz <strong data-summary-savings>XXX zł</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="thankYou__panel thankYou__data" aria-labelledby="thankYouDataTitle">
+                        <h2 class="thankYou__sectionTitle" id="thankYouDataTitle">Twoje dane</h2>
+                        <div class="thankYou__dataContent">
+                            <div class="thankYou__dataBlock">
+                                <h3 class="thankYou__dataTitle">Dane do wysyłki</h3>
+                                <div class="thankYou__dataLines">
+                                    <p data-summary-name></p>
+                                    <p data-summary-street></p>
+                                    <p data-summary-city></p>
+                                    <p data-summary-country></p>
+                                </div>
+                            </div>
+                            <span class="thankYou__dataLine" aria-hidden="true"></span>
+                            <div class="thankYou__dataBlock">
+                                <h3 class="thankYou__dataTitle">Kontakt</h3>
+                                <div class="thankYou__dataLines">
+                                    <p data-summary-phone></p>
+                                    <p data-summary-email></p>
+                                </div>
+                            </div>
+                            <span class="thankYou__dataLine" aria-hidden="true"></span>
+                            <div class="thankYou__dataBlock">
+                                <h3 class="thankYou__dataTitle">Instrukcje dla kuriera</h3>
+                                <div class="thankYou__dataLines">
+                                    <p data-summary-notes></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="thankYou__panel thankYou__next" aria-labelledby="thankYouNextTitle">
+                        <h2 class="thankYou__sectionTitle" id="thankYouNextTitle">Co dalej?</h2>
+                        <ul class="thankYou__nextList">
+                            <li class="thankYou__nextItem">
+                                <img src="./assets/media/icons/check-next.svg" alt="" width="24" height="24">
+                                <span>Skontaktujemy się z Tobą w sprawie zamówienia</span>
+                            </li>
+                            <li class="thankYou__nextItem">
+                                <img src="./assets/media/icons/check-next.svg" alt="" width="24" height="24">
+                                <span>Potwierdzimy dane do wysyłki</span>
+                            </li>
+                            <li class="thankYou__nextItem">
+                                <img src="./assets/media/icons/check-next.svg" alt="" width="24" height="24">
+                                <span>Wyślemy zamówienie</span>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer__inner">
+                <a class="footer__logo" href="./index.html">
+                    <img class="footer__mark" src="./assets/media/logos/logo-portal-footer.svg" alt="" width="38" height="48">
+                    <span class="footer__name"><span class="footer__nameLight">Poradnik </span><span class="footer__nameStrong">Seniora</span></span>
+                </a>
+                <nav class="footer__links" aria-label="Linki w stopce">
+                    <a href="https://app-roll.com/pl/lp/privacy-policy/" target="_blank" rel="noopener noreferrer">Polityka prywatności</a>
+                    <a href="https://app-roll.com/pl/return-policy/" target="_blank" rel="noopener noreferrer">Polityka zwrotów</a>
+                    <a href="https://app-roll.com/pl/lp/terms-and-conditions/index.html" target="_blank" rel="noopener noreferrer">Regulamin</a>
+                    <a href="https://app-roll.com/pl/lp/documents/index.html" target="_blank" rel="noopener noreferrer">Dokumenty</a>
+                    <a href="https://legal-form.org/spam-reports/?lang=pl" target="_blank" rel="noopener noreferrer">Zgłoś SPAM</a>
+                </nav>
+                <p class="footer__copy">Copyright © 2005-<span class="copyright-year"></span>. All rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="cookie-banner" class="cookie-banner" style="display: none">
+        <div class="cookie-banner-content">
+            <div class="cookie-banner-text">
+                <p>
+                    Ta strona wykorzystuje pliki cookies w celu zapewnienia prawidłowego
+                    funkcjonowania strony, analizy ruchu oraz personalizacji treści i
+                    reklam. Korzystając z naszej strony, wyrażasz zgodę na
+                    wykorzystywanie plików cookies zgodnie z Twoimi preferencjami.
+                    Możesz w każdej chwili zmienić ustawienia lub wycofać zgodę. Więcej
+                    informacji znajdziesz w naszej
+                    <a href="https://www.app-roll.com/pl/lp/privacy-policy/index.html">Polityce Cookies</a>.
+                </p>
+            </div>
+            <div class="cookie-banner-buttons">
+                <button id="cookie-accept-all" class="cookie-btn cookie-btn-accept">Akceptuję wszystkie</button>
+                <button id="cookie-accept-essential" class="cookie-btn cookie-btn-essential">Tylko niezbędne</button>
+                <button id="cookie-settings" class="cookie-btn cookie-btn-settings">Preferencje</button>
+            </div>
+        </div>
+    </div>
+    <div id="cookie-modal-overlay" class="cookie-modal-overlay" style="display: none">
+        <div class="cookie-modal">
+            <div class="cookie-modal-header">
+                <h2>Ustawienia prywatności</h2>
+                <button id="cookie-modal-close" class="cookie-modal-close">&times;</button>
+            </div>
+            <div class="cookie-modal-body">
+                <p>Szanujemy Twoją prywatność. Możesz dostosować swoje preferencje dotyczące plików cookies poniżej.</p>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <span class="cookie-category-title">Niezbędne</span>
+                        <label class="cookie-switch">
+                            <input type="checkbox" checked disabled />
+                            <span class="cookie-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-desc">Niezbędne pliki cookie przyczyniają się do użyteczności strony poprzez umożliwianie podstawowych funkcji takich jak nawigacja na stronie i dostęp do bezpiecznych obszarów strony internetowej. Strona internetowa nie może funkcjonować poprawnie bez tych ciasteczek.</p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <span class="cookie-category-title">Preferencje</span>
+                        <label class="cookie-switch">
+                            <input type="checkbox" id="cookie-functional" />
+                            <span class="cookie-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-desc">Pliki cookie dotyczące preferencji umożliwiają stronie zapamiętanie informacji, które zmieniają wygląd lub funkcjonowanie strony, np. preferowany język lub region, w którym znajduje się użytkownik.</p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <span class="cookie-category-title">Statystyka</span>
+                        <label class="cookie-switch">
+                            <input type="checkbox" id="cookie-analytical" />
+                            <span class="cookie-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-desc">Statystyczne pliki cookie pomagają właścicielom stron internetowych zrozumieć, w jaki sposób różni użytkownicy zachowują się na stronie, gromadząc i zgłaszając anonimowe informacje.</p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <span class="cookie-category-title">Marketing</span>
+                        <label class="cookie-switch">
+                            <input type="checkbox" id="cookie-marketing" />
+                            <span class="cookie-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-desc">Marketingowe pliki cookie stosowane są w celu śledzenia użytkowników na stronach internetowych. Celem jest wyświetlanie reklam, które są istotne i interesujące dla poszczególnych użytkowników i tym samym bardziej cenne dla wydawców i reklamodawców strony trzeciej.</p>
+                </div>
+            </div>
+            <div class="cookie-modal-footer">
+                <button id="cookie-save-settings" class="cookie-btn cookie-btn-accept">Zapisz preferencje</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
